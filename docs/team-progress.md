@@ -1,28 +1,25 @@
-# Team & Current Progress
+# Team & Progress
 
-## Team Structure
+We built CodeCraft around one practice loop. A student picks a problem, submits a solution, sees a verdict, and can locate the campus cell earned by a qualifying solve. Our work grew from getting a single submission judged correctly to keeping scores, ownership, and live duels consistent across players.
 
-This is a 3-member team project, split across three phase-owned workstreams:
+## Development milestones
 
-| Person | Ownership | Scope |
-|---|---|---|
-| Person A | Phase 1 — Auth | Signup/login, OTP + JWT, institutional email restriction |
-| Person B | Phase 2 — Problem Data & Frontend Shell | Problem model, seed data, `GET /problems` API, React problem browsing UI |
-| Person C | Phase 3 — Judge Infrastructure | Piston, Redis/BullMQ, Monaco editor, test-case harness |
+| Period | Team progress |
+| --- | --- |
+| Mid-August | We built problem browsing and connected the editor to the judge. We seeded 100 problems across three difficulty levels and used structured test cases to run student solutions. |
+| Late August | We brought the project into the course repository, set up GitHub Pages, and worked on the Piston runtime and the interactive SVG campus map. |
+| Early September | We connected scoring to territory allocation, checked how the map rendered locally, and updated the Vercel environment for frontend redeployment. |
+| Later iterations | We corrected problem data and judge wrappers, added Google sign-in, and connected the Warpath DSA sheet, daily quests, and live duels to the practice experience. |
 
-Work is tracked on separate Git branches (`phase1-auth`, `phase2-problems`, `phase3-judge`) off `main`, in a fork of the teacher-provided template repo (`tiet-ucs503/ucs503p-202627odd-template`).
+## What students can use
 
-## Current Status
+- **Sign-in and practice.** Students sign in with a Thapar Google account. CodeCraft issues a JWT access token for protected requests. Visitors can try problems in demo mode and keep their scores in the browser.
+- **Judged submissions.** Students write Python or C++ in Monaco. A BullMQ worker runs the test cases through Piston, and the editor shows the verdict. We corrected cases where the expected output disagreed with the problem statement and improved the wrappers for nested arrays and empty trees.
+- **Scoring and territory.** Up to six distinct qualifying solves per campus day can earn points and claim free cells. The result identifies the cell earned. We save the score, daily count, and cell allocation in one database transaction so a partial write cannot separate the award from its cell.
+- **Duels and rankings.** A player can challenge a rival for a cell by staking one of their own. An accepted challenge opens a live contest. The first accepted solution wins, and the server resolves timeouts and disconnects. Players can follow their cumulative score on the college leaderboard.
 
-- ✅ **Phase 2 (Person B) — Complete.** Prisma `Problem` model migrated; 100 problems seeded from a Kaggle CSV (50 Easy / 30 Medium / 20 Hard); NestJS `GET /problems` and `GET /problems/:id` endpoints live with filtering + pagination; React frontend displaying all problems with a difficulty filter and detail view hitting the real API.
-- 🔄 **Phase 3 (Person C) — In progress.** Piston, Redis/BullMQ, Monaco editor, and the structured-JSON test-case harness. Switched execution engine from Judge0 to self-hosted Piston after Judge0 proved unstable.
-- 🔄 **Phase 1 (Person A) — In progress.** Auth foundation.
+## Deployment and remaining work
 
-## Next Steps
+Vercel hosts the frontend. The NestJS API and Piston run on AWS EC2, with PostgreSQL on RDS and Redis on ElastiCache. GitHub Actions publishes this documentation. Backend updates follow the team's manual EC2 deployment process.
 
-1. Person C completes and pushes the final Phase 3 branch.
-2. All three phase branches (`phase1-auth`, `phase2-problems`, `phase3-judge`) are merged sequentially into `main`, with a Prisma migration validation pass between each merge.
-3. Phase 4 begins: scoring + territory engine backend logic.
-4. Phase 5: SVG campus map frontend, with territories bound to the `Territory` table via ID slugs (e.g. `central-park`, `library`, `csed-block`).
-
-This documentation site is currently hosted from a personal repository for early submission purposes and will be migrated into the team's forked template repository once Phase 3 lands on `main`.
+One remaining scoring improvement is to use measured performance. The current judge returns verdicts and passed-test counts, while the scoring service uses a fixed midpoint for the time bonus. Two accepted solutions at the same difficulty and attempt count therefore receive the same bonus.
