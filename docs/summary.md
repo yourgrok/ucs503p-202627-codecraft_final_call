@@ -2,6 +2,7 @@
 * [Product Vision](vision.md)
 * [Requirements](requirements.md)
 * [System Architecture](architecture.md)
+* [API Reference](api-reference.md)
 * [Database Design](database-design.md)
 * [Problem Dataset](dataset.md)
 * [Territory & Scoring](scoring.md)
