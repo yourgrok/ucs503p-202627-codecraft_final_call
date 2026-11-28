@@ -1,6 +1,6 @@
 # Database Design
 
-PostgreSQL, accessed via Prisma. Core entities and relationships:
+Amazon RDS hosts the production PostgreSQL database. The NestJS backend accesses it through Prisma. Core entities and relationships:
 
 | Entity | Key Fields | Relationships |
 |---|---|---|

@@ -32,6 +32,8 @@ Difficulty and performance determine the size and value of the territory earned,
 - College-wide and territory-specific leaderboards
 - Exclusively for verified Thapar students — no public signup
 
+Vercel hosts the frontend. The API and code judge run on AWS EC2, with PostgreSQL on Amazon RDS and Redis on Amazon ElastiCache. [System architecture](architecture.md)
+
 ## Explore the Docs
 
 Use the navigation above to explore the full system design — requirements, architecture, database schema, the territory scoring model, real-time contest system, and the phased development roadmap.

@@ -7,24 +7,15 @@ The stack is locked and should not be relitigated mid-project.
 | Frontend | React + TypeScript + Tailwind CSS | Reusable components for independent, frequently-updating UI pieces (map, leaderboard, editor, contest room); type safety for complex nested data models. |
 | Code Editor | Monaco Editor | Same engine as VS Code; strong syntax highlighting, multi-language support, and paste-event interception APIs needed for anti-cheating. |
 | Backend | Node.js + NestJS | Opinionated, modular controller/service/module architecture; built-in WebSocket + guard (auth) support; same language as frontend. |
-| Database | PostgreSQL | Strongly relational data (User, Problem, Submission, Territory, Contest); ACID transactions needed for territory assignment and daily-limit checks. |
+| Database | PostgreSQL on Amazon RDS | Strongly relational data (User, Problem, Submission, Territory, Contest); ACID transactions needed for territory assignment and daily-limit checks. |
 | Real-time | WebSockets via NestJS Gateway | Push-based updates for contest status, timers, and leaderboard/map changes; per-contest rooms give clean isolation between simultaneous matches. |
-| Cache / Queue | Redis + BullMQ | Submission queueing at a controlled rate to the judge; leaderboard caching; fast daily-limit counters. |
-| Code Execution | Piston (self-hosted) | Lightweight, container-based multi-language sandboxed execution; chosen after Judge0 proved unstable/crash-prone in dev, including on Windows. |
-| Deployment | Docker + Docker Compose | Consistent dev/prod environment per service; can extend into Kubernetes later if needed. |
+| Cache / Queue | Redis on Amazon ElastiCache + BullMQ | BullMQ queues judging jobs in Redis. Redis also stores leaderboard rankings. |
+| Code Execution | Piston (self-hosted in Docker on AWS EC2) | Lightweight, container-based multi-language sandboxed execution; chosen after Judge0 proved unstable/crash-prone in dev, including on Windows. |
+| Deployment | Vercel + AWS | Vercel serves the frontend. The NestJS API runs behind Nginx on the same EC2 instance as Piston. |
 | Auth | JWT + institutional email domain restriction | Stateless auth that integrates easily with WebSocket connections; signup gated to `@thapar.edu`-pattern emails. |
 
 ## High-Level Architecture
-Client (React)
-↕
-NestJS API (REST + WebSocket Gateway)
-↕
-PostgreSQL (primary data) + Redis (cache/queue)
-↕
-Piston workers (isolated execution)
-
-
-The backend never executes student code directly — it only ever queues a job to Piston and reads back a verdict.
+The React client connects to the NestJS API over HTTP and WebSockets. The API uses RDS for persistent data. For a submission, the API enqueues a BullMQ job in ElastiCache. A worker on EC2 retrieves the job, calls the local Piston container, and records the verdict in PostgreSQL.
 
 ## Data Flow
 

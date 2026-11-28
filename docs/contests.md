@@ -37,7 +37,7 @@ Both cells are locked for as long as the duel is pending or active: solo play ca
 CodeCraft Backend → Submission Queue (Redis/BullMQ) → Sandboxed Judge Service (Piston)
 → Isolated Container → Compiler + Test Cases → Result → CodeCraft Backend → User
 
-The backend never executes arbitrary student code directly; it only ever enqueues a job and reads back a structured result from Piston.
+In production, BullMQ uses Redis on Amazon ElastiCache. The judging worker runs on AWS EC2 and sends each test case to Piston in Docker on the same instance.
 
 | Concern | Mechanism |
 |---|---|
