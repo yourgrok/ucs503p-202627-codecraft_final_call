@@ -30,9 +30,8 @@ Difficulty and performance determine the size and value of the territory earned,
 - Voluntary, consent-based territory contests — no forced periodic defense, no theft
 - Real-time 1v1 competitive coding, isolated per contest via WebSocket rooms
 - College-wide and territory-specific leaderboards
-- A defense-in-depth, multi-signal anti-cheating system
 - Exclusively for verified Thapar students — no public signup
 
 ## Explore the Docs
 
-Use the navigation above to explore the full system design — requirements, architecture, database schema, the territory scoring model, anti-cheating engine, real-time contest system, and the phased development roadmap.
+Use the navigation above to explore the full system design — requirements, architecture, database schema, the territory scoring model, real-time contest system, and the phased development roadmap.

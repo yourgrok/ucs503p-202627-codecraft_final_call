@@ -5,7 +5,7 @@
 * [Database Design](database-design.md)
 * [Problem Dataset](dataset.md)
 * [Territory & Scoring](scoring.md)
-* [Anti-Cheating System](anti-cheating.md)
+* [Future Scope — Anti-cheating](anti-cheating.md)
 * [Real-Time Contests](contests.md)
 * [Security](security.md)
 * [Roadmap](roadmap.md)
